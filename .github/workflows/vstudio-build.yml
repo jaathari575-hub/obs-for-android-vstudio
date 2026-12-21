@@ -1,0 +1,14 @@
+name: V-STUDIO Build
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify fresh assets and scripts
+        run: |
+          ls -la assets/branding assets/live assets/preview scripts || true
+          test -f scripts/ci-build-android.sh
